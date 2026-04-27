@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #f7f6f3;
+  --color-foreground: #111110;
+  --color-border: #e2e1de;
+  --color-muted: #aba8a4;
+  --color-sidebar: #f1eee9;
+  --color-surface: #ffffff;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --animate-slide-up: slideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-fade-in: fadeIn 0.15s ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
+
+@keyframes tooltipFadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+html, body {
+  overflow: hidden;
+}
+
+/* ReactFlow overrides — targeting library class names, cannot use Tailwind */
+.react-flow__node { cursor: default; }
+.react-flow__node:hover { cursor: grab; }
+.react-flow__node.dragging { cursor: grabbing !important; }
+
+/* Warm canvas grid */
+.react-flow__background pattern { stroke: #d8d6d0; }
+.react-flow__background { background-color: #f7f6f3; }
